@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drawNext, generateTicket, generateTickets, getCompletedLines, isFullTicket, isValidTicket, ranges, toggleMarked } from './bingo';
+import { drawNext, formatBingoNumber, generateTicket, generateTickets, getBingoLetter, getCompletedLines, isFullTicket, isValidTicket, ranges, toggleMarked } from './bingo';
 import { FREE, type Ticket } from '../types/bingo';
 
 describe('cartelas de Bingo 75', () => {
@@ -76,5 +76,20 @@ describe('sorteador de Bingo 75', () => {
     }
     expect(new Set(draws).size).toBe(75);
     expect(drawNext(draws)).toBeNull();
+  });
+});
+
+describe('identificação das letras do Bingo 75', () => {
+  it.each([[1, 'B'], [15, 'B'], [16, 'I'], [30, 'I'], [31, 'N'], [45, 'N'], [46, 'G'], [60, 'G'], [61, 'O'], [75, 'O']] as const)(
+    'mapeia %i para %s',
+    (number, letter) => {
+      expect(getBingoLetter(number)).toBe(letter);
+      expect(formatBingoNumber(number)).toBe(`${letter}-${String(number).padStart(2, '0')}`);
+    },
+  );
+
+  it.each([0, -1, 76, 100, 1.5, Number.NaN])('rejeita o limite inválido %s', (number) => {
+    expect(getBingoLetter(number)).toBeNull();
+    expect(formatBingoNumber(number)).toBeNull();
   });
 });

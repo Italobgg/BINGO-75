@@ -1,6 +1,16 @@
 import { FREE, type BingoCell, type Ticket } from '../types/bingo';
 
 export const ranges: ReadonlyArray<readonly [number, number]> = [[1, 15], [16, 30], [31, 45], [46, 60], [61, 75]];
+export type BingoLetter = 'B' | 'I' | 'N' | 'G' | 'O';
+const letters: readonly BingoLetter[] = ['B', 'I', 'N', 'G', 'O'];
+export function getBingoLetter(number: number): BingoLetter | null {
+  if (!Number.isInteger(number) || number < 1 || number > 75) return null;
+  return letters[Math.floor((number - 1) / 15)];
+}
+export function formatBingoNumber(number: number): string | null {
+  const letter = getBingoLetter(number);
+  return letter ? `${letter}-${String(number).padStart(2, '0')}` : null;
+}
 const shuffle = <T,>(items: T[]): T[] => {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {

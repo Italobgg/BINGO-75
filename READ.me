@@ -1,0 +1,236 @@
+# 🎱 Bingo 75
+
+**Uma experiência digital de bingo, divertida, moderna e interativa.**
+
+O Bingo 75 é uma aplicação web desenvolvida para tornar partidas de bingo mais práticas e envolventes. Com uma interface vibrante, animações e cartelas interativas, o projeto oferece ferramentas para organizar sorteios e acompanhar partidas de maneira simples.
+
+A aplicação possui dois ambientes independentes: **Locutor**, responsável pelos sorteios, e **Jogador**, destinado à criação e marcação de cartelas.
+
+---
+
+## ✨ Funcionalidades
+
+### 🎤 Modo Locutor
+
+Painel de controle para conduzir as partidas de bingo.
+
+- Sorteio aleatório de números de 1 a 75.
+- Garantia de que nenhum número seja sorteado duas vezes na mesma partida.
+- Exibição do último número sorteado.
+- Painel visual com todos os 75 números.
+- Histórico de números sorteados.
+- Indicador de números sorteados e restantes.
+- Possibilidade de desfazer o último sorteio.
+- Reinicialização da partida.
+- Efeitos sonoros e leitura de números em voz alta.
+
+### 🎟️ Modo Jogador
+
+Ambiente para criação e acompanhamento individual de cartelas.
+
+- Geração de 1 a 12 cartelas por vez.
+- Cartelas no formato tradicional 5 × 5.
+- Marcação e desmarcação manual dos números.
+- Identificação visual dos números selecionados.
+- Indicador de progresso individual.
+- Reconhecimento de uma linha completa.
+- Reconhecimento de duas linhas completas.
+- Identificação de cartela cheia.
+- Espaço central livre, marcado automaticamente.
+- Impressão de cartelas.
+
+### 🎨 Experiência visual
+
+- Interface moderna e responsiva.
+- Identidade visual com cores vibrantes.
+- Fundo em tons de roxo e azul profundo.
+- Gradientes e elementos iluminados.
+- Bolas de bingo animadas.
+- Microinterações e transições.
+- Feedback visual durante as marcações.
+- Layout adaptável para computadores, tablets e celulares.
+
+---
+
+## 📋 Regras do Bingo 75
+
+O sistema utiliza cartelas com 25 posições, organizadas em cinco linhas e cinco colunas.
+
+Cada cartela contém 24 números e uma posição central livre.
+
+| Coluna | Faixa numérica |
+|:---:|:---:|
+| **B** | 1–15 |
+| **I** | 16–30 |
+| **N** | 31–45 |
+| **G** | 46–60 |
+| **O** | 61–75 |
+
+**Características das cartelas:**
+
+- 5 linhas e 5 colunas.
+- 24 números únicos.
+- 1 espaço livre no centro.
+- Números respeitando as faixas de cada coluna.
+- Não são permitidas cartelas duplicadas na mesma geração.
+
+### 🏆 Condições de vitória
+
+O sistema identifica individualmente as seguintes conquistas:
+
+1. **Uma linha:** os cinco números de uma linha estão marcados.
+2. **Duas linhas:** duas linhas completas na mesma cartela.
+3. **Cartela cheia:** todos os 24 números estão marcados.
+
+O espaço livre central é considerado automaticamente preenchido.
+
+---
+
+## 🛠️ Tecnologias
+
+| Tecnologia | Utilização |
+|---|---|
+| React | Construção da interface |
+| TypeScript | Tipagem e segurança do código |
+| Vite | Ambiente de desenvolvimento e build |
+| Tailwind CSS | Estilização |
+| Framer Motion | Animações e transições |
+| Lucide React | Biblioteca de ícones |
+| LocalStorage | Persistência de dados local |
+| Vitest | Testes automatizados |
+
+---
+
+## 🏗️ Arquitetura
+
+O projeto é organizado em componentes e módulos, separando responsabilidades e facilitando a manutenção.
+
+```text
+src/
+├── components/
+│   ├── common/
+│   ├── layout/
+│   ├── bingo/
+│   ├── announcer/
+│   └── player/
+│
+├── pages/
+│   ├── Home/
+│   ├── Announcer/
+│   └── Player/
+│
+├── hooks/
+├── services/
+├── utils/
+├── types/
+├── styles/
+│
+├── App.tsx
+└── main.tsx
+```
+
+---
+
+## 🚀 Instalação e execução
+
+### Pré-requisitos
+
+- Node.js
+- npm
+- Git
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/Italobgg/Bingo-90.git
+```
+
+### 2. Acesse a pasta
+
+```bash
+cd Bingo-90
+```
+
+### 3. Instale as dependências
+
+```bash
+npm install
+```
+
+### 4. Execute o projeto
+
+```bash
+npm run dev
+```
+
+A aplicação estará disponível no endereço indicado pelo Vite, normalmente:
+
+```text
+http://localhost:5173
+```
+
+### 5. Build de produção
+
+```bash
+npm run build
+```
+
+### 6. Executar os testes
+
+```bash
+npm test
+```
+
+---
+
+## 💾 Armazenamento e funcionamento
+
+O Bingo 75 foi concebido para funcionar localmente no navegador, sem necessidade de cadastro ou servidor remoto.
+
+- Não exige autenticação.
+- Não depende de comunicação em tempo real.
+- Os dados são armazenados localmente por meio do LocalStorage.
+- Locutor e jogadores utilizam ambientes independentes.
+- As marcações dos jogadores são realizadas manualmente.
+
+O locutor anuncia os números presencialmente, enquanto os jogadores acompanham os anúncios e atualizam suas próprias cartelas.
+
+---
+
+## 🧪 Qualidade e validação
+
+O projeto utiliza testes automatizados para validar as principais regras do jogo, incluindo:
+
+- Geração correta das cartelas.
+- Distribuição dos números por coluna.
+- Ausência de números duplicados.
+- Integridade do espaço livre.
+- Funcionamento das marcações.
+- Identificação das condições de vitória.
+- Sorteio sem repetição de números.
+
+---
+
+## 📌 Status do projeto
+
+**Em desenvolvimento.**
+
+O projeto está sendo reconstruído para oferecer uma experiência mais completa, com foco na qualidade visual, organização do código, usabilidade e precisão das regras do bingo.
+
+---
+
+## 👨‍💻 Desenvolvedor
+
+**Ítalo Garcia**
+
+Desenvolvido como projeto pessoal de estudos e aplicação prática de tecnologias modernas para desenvolvimento web.
+
+[GitHub](https://github.com/Italobgg)
+
+---
+
+<p align="center">
+  🎱 <strong>Bingo 75</strong>
+  <br>
+  <em>Boa sorte. Cada número pode ser o começo de uma comemoração!</em>
+</p>
