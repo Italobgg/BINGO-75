@@ -1,0 +1,9 @@
+{
+  "name": "bingo-75",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "tsc -b && vite build", "lint": "tsc --noEmit && eslint .", "test": "vitest run" },
+  "dependencies": { "@vitejs/plugin-react": "^4.3.4", "@tailwindcss/vite": "^4.0.0", "framer-motion": "^12.0.0", "lucide-react": "^0.468.0", "react": "^19.0.0", "react-dom": "^19.0.0", "tailwindcss": "^4.0.0" },
+  "devDependencies": { "@eslint/js": "latest", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "eslint": "latest", "eslint-plugin-react-hooks": "latest", "eslint-plugin-react-refresh": "latest", "globals": "latest", "typescript": "~5.7.2", "typescript-eslint": "latest", "vite": "^6.0.0", "vitest": "^2.1.8" }
+}
