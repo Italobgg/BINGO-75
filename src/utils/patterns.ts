@@ -29,6 +29,7 @@ const T: Position[] = [...row(0), ...Array.from({ length: 4 }, (_, r) => [r + 1,
 export const PATTERNS: readonly PatternDefinition[] = [
   { id: 'horizontal', label: 'Linha horizontal', description: 'Complete qualquer uma das cinco linhas.', orientations: Array.from({ length: 5 }, (_, r) => row(r)) },
   { id: 'vertical', label: 'Linha vertical', description: 'Complete qualquer uma das cinco colunas.', orientations: Array.from({ length: 5 }, (_, c) => column(c)) },
+  { id: 'horizontal-or-vertical', label: 'Linha horizontal ou vertical', description: 'Complete qualquer uma das cinco linhas ou colunas.', orientations: [...Array.from({ length: 5 }, (_, r) => row(r)), ...Array.from({ length: 5 }, (_, c) => column(c))] },
   { id: 'diagonal', label: 'Uma diagonal', description: 'Complete qualquer uma das diagonais.', orientations: [[[0, 0], [1, 1], [2, 2], [3, 3], [4, 4]], [[0, 4], [1, 3], [2, 2], [3, 1], [4, 0]]] },
   { id: 'corners', label: 'Quatro cantos', description: 'Marque os quatro cantos da cartela.', orientations: [[[0, 0], [0, 4], [4, 0], [4, 4]]] },
   { id: 'x', label: 'X', description: 'Complete as duas diagonais.', orientations: [X] },

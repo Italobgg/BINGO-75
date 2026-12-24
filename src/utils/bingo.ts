@@ -61,8 +61,28 @@ export function toggleMarked(marked: number[], number: number): number[] {
   return marked.includes(number) ? marked.filter((n) => n !== number) : [...marked, number];
 }
 
+function isCellComplete(ticket: Ticket, row: number, column: number): boolean {
+  const cell = ticket.grid[row]?.[column];
+  return cell === FREE || (typeof cell === 'number' && ticket.marked.includes(cell));
+}
+
+export function getCompletedHorizontalLines(ticket: Ticket): number {
+  return Array.from({ length: 5 }, (_, row) => row).filter((row) => Array.from({ length: 5 }, (_, column) => column).every((column) => isCellComplete(ticket, row, column))).length;
+}
+
+export function getCompletedVerticalLines(ticket: Ticket): number {
+  return Array.from({ length: 5 }, (_, column) => column).filter((column) => Array.from({ length: 5 }, (_, row) => row).every((row) => isCellComplete(ticket, row, column))).length;
+}
+
+export function getCompletedLineScore(ticket: Ticket): { horizontal: number; vertical: number; total: number } {
+  const horizontal = getCompletedHorizontalLines(ticket);
+  const vertical = getCompletedVerticalLines(ticket);
+  return { horizontal, vertical, total: horizontal + vertical };
+}
+
+/** @deprecated Use getCompletedHorizontalLines for explicit horizontal scoring. */
 export function getCompletedLines(ticket: Ticket): number {
-  return ticket.grid.filter((row) => row.every((cell) => cell === FREE || ticket.marked.includes(cell))).length;
+  return getCompletedHorizontalLines(ticket);
 }
 
 export function isFullTicket(ticket: Ticket): boolean {
